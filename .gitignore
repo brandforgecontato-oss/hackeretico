@@ -1,2 +1,5 @@
 # Artes originais em alta resolução (a página usa as versões .jpg otimizadas)
 imagem/*.png
+# Vídeo original em alta (a página usa a versão web em imagem/video/)
+imagem/*.mp4
+imagem/*.mov
