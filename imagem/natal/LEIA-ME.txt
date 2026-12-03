@@ -1,0 +1,37 @@
+IMAGENS DA PÁGINA DE NATAL (natal.html)
+=======================================
+Coloque aqui as imagens em JPG, com exatamente estes nomes.
+Assim que o arquivo estiver na pasta, ele aparece sozinho no lugar certo da página.
+Para ver todos os espaços de imagem com as etiquetas, abra:  natal.html?slots
+
+Enquanto a imagem de Natal não existir:
+- os espaços com "reserva" mostram uma imagem atual do curso;
+- os espaços "opcionais" ficam escondidos (a página continua bonita sem eles).
+
+ARQUIVO                  TAMANHO        ONDE APARECE                          O QUE COLOCAR
+hero-natal.jpg           1600 x 900     Topo da página (computador)           Opção A: os dois cursos como caixas de presente (verde e azul,
+                                                                                laço dourado) sob uma árvore iluminada.
+                                                                                Opção B: Silvestre de gorro de Natal com notebook, fundo escuro
+                                                                                com luzes desfocadas e brilho verde/azul neon.
+                                                                                Reserva: imagem/hero.jpg
+hero-natal-mobile.jpg    1080 x 1350    Topo da página (celular)              A mesma foto em vertical, rosto centralizado no terço de cima.
+                                                                                Reserva: imagem/hero-mobile.jpg
+presente-hacker.jpg      1600 x 900     Card "Presente 1" (Paga um. Abre dois) Capa do curso Hacker Ético como caixa de presente VERDE com
+                                                                                laço dourado, ou a capa atual com gorro e luzes de Natal.
+                                                                                Reserva: imagem/banner-curso.jpg
+presente-ia.jpg          1600 x 900     Card "Presente 2"                     Capa do curso de IA como caixa de presente AZUL com laço
+                                                                                dourado, ou a capa atual com detalhes natalinos.
+                                                                                Reserva: imagem/ia/capa-ia.jpg
+hacker-aula.jpg          1600 x 900     Seção do curso Hacker Ético           Print real de uma aula ou do laboratório Kali Linux (tela do
+                         (opcional)                                             terminal/Nmap), com um gorrinho ou luzes no canto.
+combo-natal.jpg          1600 x 900     Bloco da oferta (antes do preço)      Mockup dos 2 cursos embrulhados (caixa verde + caixa azul,
+                         (opcional)                                             laço dourado) embaixo de uma árvore de Natal iluminada.
+silvestre-natal.jpg      1080 x 1350    "Prazer, eu sou o Silvestre"          Retrato do Silvestre de gorro de Natal, luz quente, sorrindo,
+                                                                                fundo com luzes. Mais próximo e humano que o retrato do topo.
+                                                                                Reserva: imagem/foto-2.jpg
+og-natal.jpg             1200 x 630     Prévia ao compartilhar o link         Arte com "Natal · 2 cursos por R$ 97", as duas capas e o
+                                         (WhatsApp, Instagram, Facebook)        Silvestre. Texto grande e legível em tamanho pequeno.
+
+Galeria do curso de IA: usa imagem/ia/ia-1.jpg, ia-2.jpg e ia-3.jpg (já existem, não precisa trocar).
+
+Se as imagens vierem em PNG ou em outro tamanho, é só pedir para o Claude converter e ajustar.

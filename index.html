@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Linha do tempo das campanhas (Natal → Ano Novo → principal). Datas em campanhas.js -->
+<script src="campanhas.js"></script>
+<script>Campanha.rota("principal");</script>
 <title>Hacker Ético em 30 Dias</title>
 <meta name="description" content="Se torne um hacker ético em 30 dias e fature ajudando as empresas a se defenderem na era da IA. Por apenas R$ 97 ou 12x.">
 <meta property="og:title" content="Se torne um Hacker Ético em 30 dias">
 <meta property="og:description" content="Fature ajudando as empresas a se defenderem na era da IA. Apenas R$ 97.">
-<meta property="og:image" content="imagem/capa-curso.jpg">
+<meta property="og:image" content="imagem/capa-hacker.jpg">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,6 +163,14 @@ h1 .g{font-weight:800}
 .bonus .cta{border-color:rgba(47,180,255,.6)}
 .bonus .cta:hover{background:#1a8be8;box-shadow:0 0 0 4px rgba(47,180,255,.15),0 14px 50px -8px var(--glow)}
 @media(min-width:900px){.bonus{grid-template-columns:1.05fr .95fr;gap:44px;padding:32px}}
+/* Bônus abaixo da capa grande: uma coluna, centralizado */
+.poster.poster-ia{border-color:rgba(47,180,255,.45);box-shadow:0 0 90px -20px #2fb4ff99,0 30px 60px -30px #000}
+#bonus-ia .product-shot{margin-top:0}
+.product-shot + .bonus{margin-top:24px}
+.bonus.bonus-solo{text-align:center;max-width:860px;margin-inline:auto}
+.bonus-solo .list{display:inline-grid;text-align:left}
+.bonus-solo .bonus-ctas{justify-content:center}
+@media(min-width:900px){.bonus.bonus-solo{grid-template-columns:1fr;padding:40px 48px}.product-shot + .bonus{margin-top:36px}}
 .bonus-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--on-green);border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .bonus h2.display{font-size:clamp(34px,4.6vw,52px);margin-top:16px;line-height:1}
 .bonus-txt > p{color:var(--muted);margin-top:14px;font-size:16px}
@@ -322,17 +333,21 @@ footer p+p{margin-top:8px;max-width:640px;margin-inline:auto}
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Meta Pixel -->
 <script>
+if(!window.__REDIR){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','910029378788556');
 fbq('track','PageView');
+}
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=910029378788556&ev=PageView&noscript=1" alt=""></noscript>
 <!-- TikTok Pixel -->
 <script>
+if(!window.__REDIR){
 !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
 ttq.load('DBPO13JC77U67S5OVF40');
 ttq.page();
 }(window,document,'ttq');
+}
 </script>
 </head>
 <body>
@@ -371,7 +386,7 @@ ttq.page();
       </div>
 
       <div class="hero-cta">
-        <a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero entrar por R$ 97</a>
+        <a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero entrar por R$ 97</a>
         <div class="trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>Compra segura</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>7 dias de garantia</span>
@@ -408,7 +423,7 @@ ttq.page();
           <li>Por que a área tem poucos profissionais e muita demanda</li>
           <li>Como o curso funciona na prática</li>
         </ul>
-        <a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero entrar por R$ 97</a>
+        <a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero entrar por R$ 97</a>
         <p class="small">ou 12x de R$ 10,03 · 7 dias de garantia</p>
       </div>
     </div>
@@ -447,6 +462,10 @@ ttq.page();
       <h2 class="display">O que você vai <span class="g">aprender</span></h2>
       <p class="lead">Quem só conhece a defesa está sempre um passo atrás. Aqui você aprende como os ataques funcionam para saber exatamente como proteger cada sistema. São 31 aulas curtas, de 3 a 6 minutos, em 5 módulos: da ética e das 5 fases do pentest até o seu primeiro reconhecimento com Nmap, sempre em laboratório próprio e dentro da lei.</p>
     </div>
+
+    <a class="product-shot reveal js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener" aria-label="Garantir acesso ao curso Hacker Ético do Zero">
+      <img class="poster" src="imagem/capa-hacker.jpg" alt="Capa do curso Hacker Ético: Kali Linux, criptografia e pentest" width="1536" height="864" loading="lazy">
+    </a>
 
     <div class="tabs reveal" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="m1">Módulo 1</button>
@@ -534,19 +553,18 @@ ttq.page();
       </div>
     </div>
 
-    <div class="center" style="margin-top:40px"><a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero aprender tudo isso por R$ 97</a></div>
+    <div class="center" style="margin-top:40px"><a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero aprender tudo isso por R$ 97</a></div>
   </div>
 </section>
 
 <!-- ==================== BÔNUS: CURSO DE IA ==================== -->
 <section id="bonus-ia" class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="bonus reveal">
-      <!-- Imagem: coloque o arquivo em imagem/ia/capa-ia.jpg (1600 × 900) e ela aparece aqui -->
-      <a href="#ia-trilha" class="slot" style="aspect-ratio:16/9" aria-label="Conhecer o curso Se torne um Engenheiro de IA em 30 dias">
-        <img src="imagem/ia/capa-ia.jpg" alt="Curso Se torne um Engenheiro de IA em 30 dias" width="1600" height="900" loading="lazy" onerror="this.parentNode.classList.add('empty')">
-        <span class="ph"><b>Imagem do curso de IA</b>imagem/ia/capa-ia.jpg · 1600 × 900</span>
-      </a>
+    <!-- Capa do curso de IA: imagem/ia/capa-ia.jpg (1536 × 864), no mesmo formato do banner do Hacker Ético -->
+    <a class="product-shot reveal" href="#ia-trilha" aria-label="Conhecer o curso Se torne um Engenheiro de IA em 30 dias">
+      <img class="poster poster-ia" src="imagem/ia/capa-ia.jpg" alt="Capa do curso Engenheiro de IA: machine learning, agentes e harness" width="1536" height="864" loading="lazy">
+    </a>
+    <div class="bonus bonus-solo reveal">
       <div class="bonus-txt">
         <span class="bonus-tag">+ Bônus incluso</span>
         <h2 class="display">Junto com o curso: <span class="g">se torne um engenheiro de IA em 30 dias</span></h2>
@@ -558,7 +576,7 @@ ttq.page();
           <li>A IA como sua copiloto no dia a dia da segurança</li>
         </ul>
         <div class="bonus-ctas">
-          <a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero os 2 cursos por R$ 97</a>
+          <a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero os 2 cursos por R$ 97</a>
           <a class="link-more" href="#ia-trilha">Ver o que tem no curso →</a>
         </div>
       </div>
@@ -621,7 +639,7 @@ ttq.page();
             <span class="ph"><b>Imagem 2</b>imagem/ia/ia-2.jpg · 1080 × 1080</span>
           </div>
         </div>
-        <div class="center reveal" style="margin-top:40px"><a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero os 2 cursos por R$ 97</a></div>
+        <div class="center reveal" style="margin-top:40px"><a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero os 2 cursos por R$ 97</a></div>
       </div>
     </div>
   </div>
@@ -635,13 +653,6 @@ ttq.page();
       <h2 class="display">Tudo isso por <span class="g">menos que um jantar.</span></h2>
       <p class="lead">Colocamos um preço que não deixa desculpa. Uma formação completa pelo valor de uma saída no fim de semana.</p>
     </div>
-
-    <a class="product-shot reveal js-checkout" href="#" target="_blank" rel="noopener" aria-label="Garantir acesso ao curso Hacker Ético do Zero">
-      <picture>
-        <source media="(min-width:768px)" srcset="imagem/banner-curso.jpg" width="1600" height="900">
-        <img class="poster" src="imagem/capa-curso.jpg" alt="Curso online Hacker Ético do Zero" width="800" height="1000" loading="lazy">
-      </picture>
-    </a>
 
     <div class="box reveal" style="position:relative">
       <ul class="items">
@@ -669,7 +680,7 @@ ttq.page();
           <div class="win"><strong>R$ 97</strong>uma nova profissão</div>
         </div>
 
-        <a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Garantir minha vaga por R$ 97</a>
+        <a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Garantir minha vaga por R$ 97</a>
         <p class="pb-foot">Pagamento seguro via Kiwify · Pix, boleto ou cartão · 7 dias de garantia</p>
       </div>
     </div>
@@ -771,7 +782,7 @@ ttq.page();
     <p class="eyebrow">Comece hoje</p>
     <h2 class="display">Daqui a 30 dias você pode ser <span class="g">um hacker ético.</span></h2>
     <p class="lead">Ou pode continuar no mesmo lugar. A diferença custa R$ 97.</p>
-    <div style="margin-top:28px"><a class="cta cta-full js-checkout" href="#" target="_blank" rel="noopener">Quero começar agora por R$ 97</a></div>
+    <div style="margin-top:28px"><a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero começar agora por R$ 97</a></div>
     <p class="pb-foot" style="margin-top:12px">ou 12x de R$ 10,03 · 7 dias de garantia</p>
   </div>
 </section>
@@ -787,20 +798,22 @@ ttq.page();
 
 <div class="sticky" id="sticky">
   <div class="sp"><strong>R$ 97</strong><span>ou 12x R$ 10,03</span></div>
-  <a class="cta js-checkout" href="#" target="_blank" rel="noopener">Quero entrar</a>
+  <a class="cta js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero entrar</a>
 </div>
 
 <script>
 /* ====== CONFIGURAÇÃO ====== */
 // Link de checkout (Kiwify). Os parâmetros UTM de quem chegou na página são repassados automaticamente.
 var CHECKOUT = "https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&utm_medium=social&utm_content=link_in_bio&utm_id=97760_v0_s00_e0_tv3";
+// Parâmetros de campanha repassados ao checkout (somente estes)
+var PARAMS_PERMITIDOS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","src","sck","fbclid","gclid","ttclid"];
 
 /* Links de checkout com repasse de UTMs */
 (function(){
   var url;
   try{
     url = new URL(CHECKOUT);
-    new URLSearchParams(location.search).forEach(function(v,k){ if(/^(utm_|src|sck|fbclid|gclid)/.test(k)) url.searchParams.set(k,v); });
+    new URLSearchParams(location.search).forEach(function(v,k){ if(PARAMS_PERMITIDOS.indexOf(k) > -1) url.searchParams.set(k,v); });
     url = url.toString();
   }catch(e){ url = CHECKOUT; }
   document.querySelectorAll('.js-checkout').forEach(function(a){ a.href = url; });
