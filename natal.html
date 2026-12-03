@@ -908,6 +908,33 @@ ttq.page();
   </div>
 </section>
 
+<!-- ==================== ALUNOS (PROVA SOCIAL) ==================== -->
+<!-- Prints: imagem/alunos/depoimento-1.jpg, -2.jpg e -3.jpg -->
+<section id="alunos" class="sec">
+  <style>
+  #alunos .provas{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:40px -20px 0;padding:0 20px 14px;align-items:start}
+  @media(min-width:760px){#alunos .provas{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr);gap:20px;overflow:visible;max-width:1040px;margin:48px auto 0;padding:0;align-items:center}}
+  #alunos .prova{margin:0;scroll-snap-align:center;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;box-shadow:0 30px 60px -30px #000}
+  #alunos .prova img{display:block;width:100%;height:auto}
+  #alunos .provas-nota{margin-top:18px;text-align:center;font-size:12px;color:var(--muted,#9aa7ba)}
+  @media(max-width:759px){#alunos .provas-dica{display:block;margin-top:6px;text-align:center;font-size:12px;color:var(--muted,#9aa7ba)}}
+  @media(min-width:760px){#alunos .provas-dica{display:none}}
+  </style>
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Alunos</p>
+      <h2 class="display">Quem já está <span class="g-gold">fazendo o curso</span></h2>
+      <p class="lead">Mensagens que recebemos de alunos do Hacker Ético, no direct e no grupo da turma.</p>
+    </div>
+    <div class="provas reveal">
+      <figure class="prova"><img src="imagem/alunos/depoimento-1.jpg" alt="Mensagem de aluno: o curso abriu minha mente, hoje ajudo a defender minha empresa e estou ganhando bem mais do que antes" width="1064" height="1600" loading="lazy"></figure>
+      <figure class="prova"><img src="imagem/alunos/depoimento-2.jpg" alt="Mensagem de aluno: estou curtindo bastante o curso, já aprendi muita coisa sobre Kali Linux e você explica tudo desde o básico" width="736" height="831" loading="lazy"></figure>
+      <figure class="prova"><img src="imagem/alunos/depoimento-3.jpg" alt="Grupo da turma do Hacker Ético: alunos contando que baixaram o Kali Linux e estão gostando das aulas" width="870" height="1600" loading="lazy"></figure>
+    </div>
+    <p class="provas-dica">Arraste para o lado para ver mais →</p>
+  </div>
+</section>
+
 <!-- ===== PARTE: oferta ===== -->
 <style>
 /* ===== #oferta ===== */

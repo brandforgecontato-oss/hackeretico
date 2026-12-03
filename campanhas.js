@@ -8,6 +8,7 @@
    quando o contador zera, e também ao voltar para a aba (o navegador
    atrasa os relógios de abas em segundo plano e de computadores que
    hibernaram).
+   O endereço mostrado fica só o domínio (sem natal.html / ano-novo.html).
    Para abrir uma página fora do período (conferir, anúncio específico):
    acrescente ?ver=1 ao endereço.
    Para simular uma data no seu computador (só funciona em localhost):
@@ -83,11 +84,19 @@ var Campanha = (function () {
   }
 
   var timer = null, ouvindo = false;
+  // Mostra só o domínio na barra de endereço (sem /natal.html), mantendo UTMs e âncora.
+  // Ao recarregar, o endereço raiz leva de novo à página da vez.
+  function limparEndereco(arquivo) {
+    var p = location.pathname, fim = "/" + arquivo;
+    if (!window.history || !history.replaceState || p.slice(-fim.length) !== fim) return;
+    try { history.replaceState(history.state, "", p.slice(0, -arquivo.length) + location.search + location.hash); } catch (e) {}
+  }
   function rota(estaPagina) {
     if (/[?&]ver=/.test(location.search)) return;
     if (timer) { clearTimeout(timer); timer = null; }
     var alvo = daVez();
     if (alvo !== estaPagina) { ir(alvo); return; }
+    limparEndereco(PAGINAS[estaPagina]);
     var fim = estaPagina === "natal" ? FIM_NATAL : estaPagina === "anonovo" ? FIM_ANO_NOVO : 0;
     if (fim) {
       // Atrasos acima de ~24,8 dias estouram o setTimeout: limita e reagenda.
