@@ -83,8 +83,9 @@ header{border-bottom:1px solid var(--line-soft);background:var(--bg)}
   background:radial-gradient(60% 50% at 50% 40%,#123d24,transparent 70%),var(--bg-2);color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.15em}
 .no-photo .hero-photo,.no-photo .inst-photo{display:none}
 .no-photo .photo-fallback{display:flex}
-.hero-txt{position:relative;z-index:2;margin-top:-36px}
-@media(min-width:640px){.hero-txt{margin-top:-56px}}
+.hero-txt{position:relative;z-index:2;margin-top:0;padding-top:36px;order:1}
+.hero .photo-box{order:2;margin-top:32px;padding:0 20px}
+.photo-box .player{max-width:360px;margin-inline:auto}
 .badge-top{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(53,224,122,.35);background:rgba(14,18,16,.8);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-light);margin-bottom:18px}
 h1{font-size:clamp(36px,9.6vw,66px);font-weight:600;line-height:1.06;letter-spacing:-.02em}
 h1 .g{font-weight:800}
@@ -104,6 +105,7 @@ h1 .g{font-weight:800}
   .hero:before{background:radial-gradient(40% 60% at 72% 50%,var(--glow-soft),transparent 72%)}
   .hero-in{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:48px 32px;text-align:left;min-height:calc(100svh - 110px)}
   .photo-box{order:2;justify-self:end;max-width:600px}
+  .hero .photo-box{margin-top:0;padding:0;justify-self:center;width:100%}
   .hero-photo{aspect-ratio:4/5;object-position:50% 50%;border-radius:28px;-webkit-mask-image:linear-gradient(#000 85%,#0000 100%);mask-image:linear-gradient(#000 85%,#0000 100%)}
   .photo-fallback{border-radius:28px;aspect-ratio:4/5}
   .hero-txt{order:1;margin-top:0;padding:0}
@@ -310,24 +312,16 @@ footer p+p{margin-top:8px;max-width:640px;margin-inline:auto}
 @media(min-width:640px){.gallery{grid-template-columns:1fr 1fr}}
 .gallery .slot{aspect-ratio:1/1}
 /* Vídeo de apresentação (VSL) */
-#video{padding-top:64px}
-#video .vsl{display:grid;gap:32px;align-items:center;max-width:960px;margin:36px auto 0}
-@media(min-width:900px){#video .vsl{grid-template-columns:360px 1fr;gap:56px}}
-#video .player{position:relative;width:100%;max-width:360px;margin-inline:auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid rgba(53,224,122,.4);box-shadow:0 0 120px -40px var(--glow),0 30px 60px -30px #000;background:#000}
-#video video{display:block;width:100%;height:100%;object-fit:cover}
-#video .play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.9) 92%)}
-#video .play[hidden]{display:none}
-#video .pbtn{position:absolute;bottom:56px;left:50%;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:var(--green-dim);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(53,224,122,.18),0 0 40px var(--glow);animation:vslPulse 2.2s ease-in-out infinite}
-#video .pbtn svg{width:30px;height:30px;margin-left:5px}
-#video .plabel{position:absolute;left:0;right:0;bottom:22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
-#video .play:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.photo-box .player{position:relative;width:100%;max-width:360px;margin-inline:auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid rgba(53,224,122,.4);box-shadow:0 0 120px -40px var(--glow),0 30px 60px -30px #000;background:#000}
+.photo-box video{display:block;width:100%;height:100%;object-fit:cover}
+.photo-box .play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.9) 92%)}
+.photo-box .play[hidden]{display:none}
+.photo-box .pbtn{position:absolute;bottom:56px;left:50%;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:var(--green-dim);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(53,224,122,.18),0 0 40px var(--glow);animation:vslPulse 2.2s ease-in-out infinite}
+.photo-box .pbtn svg{width:30px;height:30px;margin-left:5px}
+.photo-box .plabel{position:absolute;left:0;right:0;bottom:22px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.photo-box .play:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 @keyframes vslPulse{0%,100%{box-shadow:0 0 0 10px rgba(53,224,122,.18),0 0 40px var(--glow)}50%{box-shadow:0 0 0 18px rgba(53,224,122,.08),0 0 60px var(--glow)}}
-#video .vsl-txt h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.05}
-#video .vsl-txt .list{margin-top:18px}
-#video .vsl-txt .cta{margin-top:28px}
-#video .vsl-txt p.small{margin-top:12px;font-size:12px;color:var(--muted)}
-@media(max-width:899px){#video .vsl-txt{text-align:center}#video .vsl-txt .list{display:inline-grid;text-align:left}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.mtrack,.cta:after,.dot,#video .pbtn{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.mtrack,.cta:after,.dot,.photo-box .pbtn{animation:none}}
 /* Galeria com as imagens dos módulos dos dois cursos */
 .gallery.g-mod{max-width:900px;margin-inline:auto;grid-template-columns:1fr}
 @media(min-width:640px){.gallery.g-mod{grid-template-columns:1fr 1fr}}
@@ -373,13 +367,15 @@ ttq.page();
 <!-- ==================== HERO ==================== -->
 <section id="top" class="hero">
   <div class="hero-in">
+    <!-- Vídeo (VSL): imagem/video/vsl-hacker-etico.mp4 (720×1280) · Capa: imagem/video/vsl-capa.jpg -->
     <div class="photo-box">
-      <!-- Desktop: arte inteira (imagem/hero.jpg) · Celular: recorte sem o texto (imagem/hero-mobile.jpg) -->
-      <picture>
-        <source media="(min-width:1024px)" srcset="imagem/hero.jpg" width="960" height="1200">
-        <img class="hero-photo" src="imagem/hero-mobile.jpg" alt="Hacker ético de capuz diante de código verde e um cadeado aberto" width="900" height="734" fetchpriority="high" onerror="document.documentElement.classList.add('no-photo')">
-      </picture>
-      <div class="photo-fallback">[ imagem/hero.jpg ]</div>
+      <div class="player js-vsl" id="video">
+        <video src="imagem/video/vsl-hacker-etico.mp4" poster="imagem/video/vsl-capa.jpg" preload="none" playsinline width="720" height="1280" aria-label="Vídeo de apresentação do curso Hacker Ético do Zero"></video>
+        <button class="play" type="button" aria-label="Assistir ao vídeo de apresentação (7 minutos)">
+          <span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="plabel">Assistir agora · 7 min</span>
+        </button>
+      </div>
     </div>
     <div class="wrap hero-txt">
       <span class="badge-top"><span class="dot"></span> Curso de cibersegurança · do zero</span>
@@ -399,38 +395,6 @@ ttq.page();
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Acesso imediato</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><a href="#bonus-ia">Curso de IA de bônus</a></span>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== VÍDEO (VSL) ==================== -->
-<!-- Vídeo: imagem/video/vsl-hacker-etico.mp4 (versão web, 720×1280) · Capa: imagem/video/vsl-capa.jpg -->
-<section id="video" class="sec">
-  <div class="wrap">
-    <div class="center reveal">
-      <p class="eyebrow">Assista antes de decidir</p>
-      <h2 class="display">Ouça direto de <span class="g">quem vai te ensinar</span></h2>
-      <p class="lead">Em 7 minutos, o Silvestre explica o que é o curso, por onde começar e por que a cibersegurança é mais acessível do que parece.</p>
-    </div>
-    <div class="vsl">
-      <div class="player js-vsl reveal">
-        <video src="imagem/video/vsl-hacker-etico.mp4" poster="imagem/video/vsl-capa.jpg" preload="none" playsinline width="720" height="1280" aria-label="Vídeo de apresentação do curso Hacker Ético do Zero"></video>
-        <button class="play" type="button" aria-label="Assistir ao vídeo de apresentação (7 minutos)">
-          <span class="pbtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-          <span class="plabel">Assistir agora · 7 min</span>
-        </button>
-      </div>
-      <div class="vsl-txt reveal">
-        <h3>No vídeo você vai ver</h3>
-        <ul class="list">
-          <li>Por que cibersegurança é mais fácil do que parece</li>
-          <li>Por onde começar, sem se perder no caminho</li>
-          <li>Por que a área tem poucos profissionais e muita demanda</li>
-          <li>Como o curso funciona na prática</li>
-        </ul>
-        <a class="cta cta-full js-checkout" href="https://pay.kiwify.com.br/Bk2RQhP?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener">Quero entrar por R$ 97</a>
-        <p class="small">ou 12x de R$ 10,03 · 7 dias de garantia</p>
       </div>
     </div>
   </div>

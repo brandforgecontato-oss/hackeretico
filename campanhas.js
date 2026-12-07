@@ -9,6 +9,8 @@
    atrasa os relógios de abas em segundo plano e de computadores que
    hibernaram).
    O endereço mostrado fica só o domínio (sem natal.html / ano-novo.html).
+   Subdomínios fixos: principal.dominio, natal.dominio e anonovo.dominio
+   abrem sempre a própria página (Natal e Ano Novo até o fim da campanha).
    Para abrir uma página fora do período (conferir, anúncio específico):
    acrescente ?ver=1 ao endereço.
    Para simular uma data no seu computador (só funciona em localhost):
@@ -58,7 +60,7 @@ var Campanha = (function () {
     try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } // "%" malformado: segue cru e cai no aviso
   }
 
-  var local = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+  var local = /^((?:[a-z0-9-]+\.)?localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
   var desvio = 0;
   var simulado = local ? lerParametro(location.search, "simular") : null;
   if (simulado !== null) {
@@ -91,13 +93,23 @@ var Campanha = (function () {
     if (!window.history || !history.replaceState || p.slice(-fim.length) !== fim) return;
     try { history.replaceState(history.state, "", p.slice(0, -arquivo.length) + location.search + location.hash); } catch (e) {}
   }
+  // Subdomínio fixo: principal.dominio, natal.dominio e anonovo.dominio abrem sempre
+  // a própria página (o vercel.json manda a raiz de cada um para o arquivo certo).
+  // Natal e Ano Novo só seguem o calendário depois que a campanha deles acabar.
+  var SUB = (function () {
+    var m = /^(principal|natal|anonovo|ano-novo)[.-]/.exec(location.hostname);
+    return m ? (m[1] === "ano-novo" ? "anonovo" : m[1]) : null;
+  })();
+  function fimDe(pagina) { return pagina === "natal" ? FIM_NATAL : pagina === "anonovo" ? FIM_ANO_NOVO : 0; }
+
   function rota(estaPagina) {
     if (/[?&]ver=/.test(location.search)) return;
     if (timer) { clearTimeout(timer); timer = null; }
     var alvo = daVez();
+    if (SUB && SUB === estaPagina && (estaPagina === "principal" || agora() < fimDe(estaPagina))) alvo = estaPagina;
     if (alvo !== estaPagina) { ir(alvo); return; }
     limparEndereco(PAGINAS[estaPagina]);
-    var fim = estaPagina === "natal" ? FIM_NATAL : estaPagina === "anonovo" ? FIM_ANO_NOVO : 0;
+    var fim = fimDe(estaPagina);
     if (fim) {
       // Atrasos acima de ~24,8 dias estouram o setTimeout: limita e reagenda.
       timer = setTimeout(function () { rota(estaPagina); }, Math.min(2147483647, Math.max(0, fim - agora())));
