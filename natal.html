@@ -199,7 +199,7 @@ h1 .g-gold{text-shadow:0 0 40px var(--gold-glow)}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:18px;font-size:12px;color:var(--muted)}
 .trust span{display:inline-flex;align-items:center;gap:6px}
 .trust svg{width:14px;height:14px;color:var(--gold)}
-.hero-art{position:relative;max-width:520px;width:100%;margin-inline:auto}
+.hero-art{position:relative;max-width:520px;width:100%;margin-inline:auto;order:-1}
 .hero-art:before{content:"";position:absolute;inset:-8% -6%;background:radial-gradient(closest-side,var(--gold-glow),transparent 75%);opacity:.5;pointer-events:none}
 .hero-art .slot{aspect-ratio:4/5;border-radius:26px;border-color:#f6c45355;box-shadow:0 30px 70px -30px #000,0 0 90px -30px var(--gold-glow)}
 .hero-art .star-a,.hero-art .star-b{position:absolute;z-index:2;color:var(--gold);filter:drop-shadow(0 0 8px var(--gold-glow));animation:twinkle 3s ease-in-out infinite}
@@ -211,7 +211,7 @@ h1 .g-gold{text-shadow:0 0 40px var(--gold-glow)}
   .hero-txt{text-align:left}
   .sub{margin-left:0}
   .hero-price,.trust{justify-content:flex-start}
-  .hero-art{max-width:none}
+  .hero-art{max-width:none;order:0}
   .hero-art .slot{aspect-ratio:16/9}
   h1{font-size:clamp(44px,4.3vw,60px)}
 }
